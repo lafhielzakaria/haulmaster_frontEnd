@@ -17,3 +17,28 @@ export async function register(email, password) {
   });
   return res.json();
 }
+
+export async function getWaitingList() {
+  const token = localStorage.getItem('token');
+  const res = await fetch(`${BASE_URL}/waiting-list`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.json();
+}
+
+export async function getAllUsers() {
+  const token = localStorage.getItem('token');
+  const res = await fetch(`${BASE_URL}/users`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.json();
+}
+
+export async function setUserStatus(id, active) {
+  const token = localStorage.getItem('token');
+  const res = await fetch(`${BASE_URL}/users/${id}/status?active=${active}`, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.json();
+}
