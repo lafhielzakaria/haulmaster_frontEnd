@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../components/Sidebar';
-import { getRemorques, createRemorque, updateRemorque, deleteRemorque } from '../api/remorque';
+import { getRemorques, createRemorque, updateRemorque, deleteRemorque } from '../api/admin/remorque';
 
 const empty = { matricule: '', marque: '', modele: '', annee: '', capacite: '', statut: 'active' };
 const statuts = ['active', 'inactive', 'out_of_service'];

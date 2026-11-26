@@ -15,11 +15,23 @@ export default function Users() {
   const [users, setUsers] = useState([]);
   const [tab, setTab] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   async function load() {
     setLoading(true);
-    const data = await getAllUsers();
-    setUsers(data.users || []);
+    setError('');
+    try {
+      const data = await getAllUsers();
+      console.log('users response:', data);
+      if (data.message && !data.users) {
+        setError(data.message);
+        setUsers([]);
+      } else {
+        setUsers(data.users || []);
+      }
+    } catch (e) {
+      setError(e.message);
+    }
     setLoading(false);
   }
 
@@ -36,7 +48,8 @@ export default function Users() {
       <main className="main">
         <div className="page-header"><h1>User Management</h1></div>
 
-        {/* Tabs */}
+        {error && <div style={s.errorBox}>{error}</div>}
+
         <div style={s.tabs}>
           {TABS.map(t => (
             <button key={t} onClick={() => setTab(t)} style={{ ...s.tab, ...(tab === t ? s.tabActive : {}) }}>
@@ -84,7 +97,8 @@ export default function Users() {
 }
 
 const s = {
-  center: { textAlign: 'center', color: '#94a3b8', padding: 24 },
+  center:   { textAlign: 'center', color: '#94a3b8', padding: 24 },
+  errorBox: { background: '#fee2e2', color: '#dc2626', padding: '12px 16px', borderRadius: 8, marginBottom: 16, fontSize: 13 },
   tabs: { display: 'flex', gap: 8, marginBottom: 16 },
   tab: { padding: '8px 16px', border: '1px solid #e2e8f0', borderRadius: 8, background: '#fff', cursor: 'pointer', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 },
   tabActive: { background: '#3b82f6', color: '#fff', borderColor: '#3b82f6' },

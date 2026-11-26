@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../components/Sidebar';
-import { getFleet, createFleet, updateFleet, deleteFleet, setFleetStatus } from '../api/fleet';
+import { getFleet, createFleet, updateFleet, deleteFleet, setFleetStatus } from '../api/admin/fleet';
 
 const empty = { matricule: '', marque: '', modele: '', annee: '', capacite: '', statut: 'active' };
 const statuts = ['active', 'inactive', 'out_of_service'];

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../components/Sidebar';
-import { getEcoPerformance, getTireHealthMatrix, getFinancialEsg, getFleetUtilization } from '../api/analytics';
+import { getEcoPerformance, getTireHealthMatrix, getFinancialEsg, getFleetUtilization } from '../api/admin/analytics';
 
 export default function Analytics() {
   const [eco, setEco] = useState(null);
@@ -21,7 +21,6 @@ export default function Analytics() {
       <main className="main">
         <div className="page-header"><h1>Analytics</h1></div>
 
-        {/* Eco Performance */}
         <div className="card">
           <h3 style={s.cardTitle}>Eco Performance — Driver Fuel Efficiency</h3>
           <div className="table-wrap">
@@ -54,7 +53,6 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* Tire Health Matrix */}
         <div className="card">
           <h3 style={s.cardTitle}>🔧 Tire Health Matrix — Top 5 Active Tires</h3>
           <div className="table-wrap">
@@ -91,10 +89,8 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* Financial ESG + Fleet Utilization side by side */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
 
-          {/* Financial ESG */}
           <div className="card">
             <h3 style={s.cardTitle}>Financial ESG Summary</h3>
             {financial === null
@@ -110,7 +106,6 @@ export default function Analytics() {
               )}
           </div>
 
-          {/* Fleet Utilization */}
           <div className="card">
             <h3 style={s.cardTitle}>Fleet Utilization Trends</h3>
             <div className="table-wrap">

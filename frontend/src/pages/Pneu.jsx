@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../components/Sidebar';
-import { getPneus, createPneu, updatePneu, deletePneu } from '../api/pneu';
+import { getPneus, createPneu, updatePneu, deletePneu } from '../api/admin/pneu';
 
 const empty = { marque: '', taille: '', type: '', statut: 'active', camion: '' };
 const statuts = ['active', 'inactive', 'out_of_service'];

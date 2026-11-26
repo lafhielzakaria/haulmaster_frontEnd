@@ -19,7 +19,8 @@ export default function Login() {
     const data = await login(email, password);
     if (data.token) {
       localStorage.setItem('token', data.token);
-      navigate('/dashboard');
+      localStorage.setItem('role', data.user.role);
+      navigate(data.user.role === 'admin' ? '/dashboard' : '/driver/dashboard');
     } else {
       setError(data.message || 'Login failed');
     }
